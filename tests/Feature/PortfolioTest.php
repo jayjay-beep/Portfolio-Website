@@ -16,7 +16,16 @@ class PortfolioTest extends TestCase
     {
         $response = $this->get('/');
 
-        $response->assertOk()->assertSee('Ajay Pascual')->assertSee('Good stories');
+        $response
+            ->assertOk()
+            ->assertSee('Ajay Pascual')
+            ->assertSee('Good stories')
+            ->assertSee('A helpful assist, never the artist.')
+            ->assertSee('Claude')
+            ->assertSee('ChatGPT')
+            ->assertSee('only as supporting tools to improve quality and save time')
+            ->assertSee('images/background/claude-logo.png')
+            ->assertSee('images/background/chatgpt-logo.png');
     }
 
     public function test_contact_form_saves_a_message(): void
