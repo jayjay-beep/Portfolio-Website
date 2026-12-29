@@ -14,8 +14,6 @@ class PortfolioProjectSeeder extends Seeder
             ['title' => 'Quick Cuts', 'slug' => 'quick-cuts', 'category' => 'Documentary', 'client_name' => 'Personal work', 'summary' => 'A fast-cut travel recap capturing moments from a journey through a documentary-style edit.', 'description' => 'A travel vlog and dump-style recap shaped with quick cuts, natural moments, and an energetic rhythm.', 'deliverables' => 'Documentary-style editing, Fast cuts, Color, Sound', 'year' => 2026, 'cover_tag' => 'TRAVEL / RECAP', 'cover_title' => "QUICK\nCUTS.", 'accent' => '#69857c', 'art_class' => 'art-journey', 'thumbnail_url' => null, 'video_url' => '/videos/quick-cuts.mp4', 'featured' => true, 'sort_order' => 2],
         ];
 
-        Project::query()->delete();
-
         foreach ($projects as $project) {
             Project::updateOrCreate(['slug' => $project['slug']], $project);
         }

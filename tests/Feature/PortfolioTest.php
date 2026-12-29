@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\ContactMessage;
+use App\Models\Project;
+use Database\Seeders\PortfolioProjectSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -30,5 +32,29 @@ class PortfolioTest extends TestCase
         $response->assertRedirect(route('contact'));
         $this->assertDatabaseHas('contact_messages', ['email' => 'test@example.com', 'name' => 'Portfolio Test']);
         $this->assertSame(1, ContactMessage::where('email', 'test@example.com')->count());
+    }
+
+    public function test_project_seeder_preserves_existing_projects_and_is_repeatable(): void
+    {
+        Project::create([
+            'title' => 'Client project',
+            'slug' => 'client-project',
+            'category' => 'Documentary',
+            'summary' => 'A commissioned project.',
+            'description' => 'Project details.',
+            'cover_tag' => 'CLIENT WORK',
+            'cover_title' => 'CLIENT PROJECT',
+            'featured' => false,
+            'sort_order' => 3,
+        ]);
+
+        $this->seed(PortfolioProjectSeeder::class);
+        $this->seed(PortfolioProjectSeeder::class);
+
+        $this->assertDatabaseHas('portfolio_projects', [
+            'slug' => 'client-project',
+            'title' => 'Client project',
+        ]);
+        $this->assertDatabaseCount('portfolio_projects', 3);
     }
 }
